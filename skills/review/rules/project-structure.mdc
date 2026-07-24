@@ -1,0 +1,56 @@
+---
+description: "Project structure conventions and file organization rules"
+---
+
+# Project Structure Rules
+
+## File Organization
+
+### Source Code
+
+- `src/` — Main source directory
+- `src/routes/` — API route handlers
+- `src/components/` — React components (for React/Next.js)
+- `src/app/` — Next.js App Router pages
+- `src/lib/` — Shared utilities and helpers
+- `src/types/` — TypeScript type definitions
+
+### Configuration
+
+- `package.json` — Dependencies and scripts
+- `tsconfig.json` — TypeScript configuration
+- `.eslintrc.json` — ESLint configuration
+- `.gitignore` — Git ignore patterns
+- `.env.example` — Environment variable template
+
+### Tests
+
+- `tests/` — Test files
+- `tests/*.test.ts` — Unit/integration tests
+- `tests/setup.ts` — Test setup files
+
+### Documentation
+
+- `README.md` — Project overview and getting started
+- `LICENSE` — License file
+
+## Naming Conventions
+
+- **Files**: `kebab-case` for components, `camelCase` for utilities
+- **Directories**: `kebab-case` (e.g., `my-feature/`)
+- **Exports**: `PascalCase` for components, `camelCase` for functions/objects
+
+## Required Files
+
+| Stack | Required |
+|-------|----------|
+| React | `package.json`, `tsconfig.json`, `src/App.tsx`, `src/main.tsx` |
+| Next.js | `package.json`, `tsconfig.json`, `src/app/layout.tsx` |
+| Express | `package.json`, `tsconfig.json`, `src/index.ts` |
+
+## Anti-patterns
+
+- ❌ No `src/index.js` mixed with `src/index.ts`
+- ❌ No `src/utils/` mixed with `src/lib/`
+- ❌ No files in root that should be in `src/`
+- ❌ No `dist/` or `build/` committed to git

@@ -1,0 +1,108 @@
+---
+description: "Security patterns, vulnerabilities, and anti-patterns"
+---
+
+# Security Rules
+
+## Input Validation
+
+- Always validate and sanitize user input
+- Use `zod` or similar library for schema validation
+- Never trust client-side validation alone
+
+```typescript
+// ✅ Good
+const UserSchema = z.object({
+  name: z.string().min(1).max(100),
+  email: z.string().email(),
+  age: z.number().int().min(0).max(150),
+});
+
+// ❌ Bad
+const user = req.body; // No validation
+```
+
+## Authentication & Authorization
+
+- Never store passwords in plain text
+- Use `bcrypt` or `argon2` for password hashing
+- Implement rate limiting on auth endpoints
+- Use JWT with short expiration for access tokens
+
+```typescript
+// ✅ Good
+import bcrypt from 'bcrypt';
+const hashedPassword = await bcrypt.hash(password, 12);
+
+// ❌ Bad
+const hashedPassword = password; // Plain text
+```
+
+## Environment Variables
+
+- Never commit `.env` files
+- Use `.env.example` with placeholder values
+- Validate environment variables at startup
+
+```typescript
+// ✅ Good
+const config = {
+  port: parseInt(process.env.PORT || '3000'),
+  dbUrl: process.env.DATABASE_URL, // Required, will fail if missing
+};
+
+// ❌ Bad
+const port = process.env.PORT; // Could be undefined
+```
+
+## SQL Injection
+
+- Use parameterized queries, never string concatenation
+- Use ORM query builders when possible
+- Validate input before database operations
+
+```typescript
+// ✅ Good
+const user = await db.query(
+  'SELECT * FROM users WHERE id = $1',
+  [userId]
+);
+
+// ❌ Bad
+const user = await db.query(
+  `SELECT * FROM users WHERE id = ${userId}`
+);
+```
+
+## CORS & Headers
+
+- Use `helmet` for security headers
+- Configure CORS for specific origins
+- Never use `origin: true` in production
+
+```typescript
+// ✅ Good
+app.use(helmet());
+app.use(cors({
+  origin: ['https://myapp.com'],
+  credentials: true,
+}));
+
+// ❌ Bad
+app.use(cors({ origin: true }));
+```
+
+## Dependencies
+
+- Run `npm audit` regularly
+- Keep dependencies updated
+- Remove unused dependencies
+- Use `npm ci` in CI/CD for reproducible builds
+
+## Anti-patterns
+
+- ❌ No `eval()` or `Function()` with user input
+- ❌ No `dangerouslySetInnerHTML` without sanitization
+- ❌ No hardcoded secrets or API keys
+- ❌ No `console.log` with sensitive data in production
+- ❌ No `process.exit()` without cleanup

@@ -1,0 +1,101 @@
+---
+description: "Test coverage, quality, and testing patterns"
+---
+
+# Testing Rules
+
+## Test Coverage
+
+- Aim for 80%+ line coverage for critical paths
+- Always test error cases, not just happy paths
+- Test edge cases and boundary conditions
+
+```typescript
+// ✅ Good
+describe('getUser', () => {
+  it('returns user when found', () => { /* ... */ });
+  it('returns null when not found', () => { /* ... */ });
+  it('throws on invalid id format', () => { /* ... */ });
+});
+
+// ❌ Bad
+it('works', () => { /* ... */ });
+```
+
+## Test Structure
+
+- Use `describe` blocks for logical grouping
+- One `it` per behavior, not per function
+- Use descriptive test names that explain the behavior
+
+```typescript
+// ✅ Good
+describe('UserAPI', () => {
+  describe('POST /api/users', () => {
+    it('creates a new user with valid data', () => { /* ... */ });
+    it('returns 400 for invalid email', () => { /* ... */ });
+    it('returns 409 for duplicate email', () => { /* ... */ });
+  });
+});
+
+// ❌ Bad
+it('test create user', () => { /* ... */ });
+it('test invalid', () => { /* ... */ });
+```
+
+## Mocking
+
+- Mock external dependencies, not internal logic
+- Use `vi.fn()` for function mocks
+- Clear mocks between tests
+
+```typescript
+// ✅ Good
+const mockDb = {
+  query: vi.fn(),
+};
+const service = new UserService(mockDb);
+
+afterEach(() => {
+  vi.clearAllMocks();
+});
+
+// ❌ Bad
+// Mocking internal implementation details
+```
+
+## Test Types
+
+| Type | When to use | Example |
+|------|-------------|---------|
+| Unit | Pure functions, utilities | `getUser(id)` |
+| Integration | API endpoints, services | `POST /api/users` |
+| E2E | Critical user flows | Login → Create → Delete |
+
+## Assertions
+
+- Use specific assertions, not generic ones
+- Test one thing per assertion
+- Use `expect` matchers for clarity
+
+```typescript
+// ✅ Good
+expect(user).toEqual({
+  id: expect.any(String),
+  name: 'John',
+  email: 'john@example.com',
+});
+
+// ❌ Bad
+expect(user).toBeTruthy();
+expect(user.name).toBe('John');
+expect(user.email).toBe('john@example.com');
+```
+
+## Anti-patterns
+
+- ❌ No tests that depend on execution order
+- ❌ No `setTimeout` in tests (use `vi.useFakeTimers`)
+- ❌ No `console.log` as test output (use assertions)
+- ❌ No skipped tests without `// TODO` comment
+- ❌ No tests that hit real APIs without mocking

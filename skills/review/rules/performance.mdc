@@ -1,0 +1,104 @@
+---
+description: "Performance optimization and anti-patterns"
+---
+
+# Performance Rules
+
+## Bundle Size
+
+- Use dynamic imports for code splitting
+- Tree-shake unused exports
+- Analyze bundle with `webpack-bundle-analyzer`
+
+```typescript
+// ✅ Good
+const Dashboard = lazy(() => import('./Dashboard'));
+
+// ❌ Bad
+import Dashboard from './Dashboard'; // Always loaded
+```
+
+## API Performance
+
+- Use pagination for list endpoints
+- Implement caching for expensive operations
+- Use `Promise.all` for parallel requests
+
+```typescript
+// ✅ Good
+const [users, posts] = await Promise.all([
+  getUsers(),
+  getPosts(),
+]);
+
+// ❌ Bad
+const users = await getUsers();
+const posts = await getPosts(); // Sequential
+```
+
+## Database
+
+- Use indexes for frequently queried columns
+- Avoid N+1 queries (use eager loading)
+- Use connection pooling
+
+```typescript
+// ✅ Good
+const users = await db.user.findMany({
+  include: { posts: true }, // Eager load
+});
+
+// ❌ Bad
+const users = await db.user.findMany();
+for (const user of users) {
+  user.posts = await db.post.findMany({
+    where: { userId: user.id },
+  }); // N+1 query
+}
+```
+
+## React/Next.js
+
+- Use `React.memo` for expensive components
+- Avoid inline functions in JSX
+- Use `useMemo` and `useCallback` for expensive computations
+
+```typescript
+// ✅ Good
+const MemoizedComponent = React.memo(({ data }) => {
+  return <div>{data}</div>;
+});
+
+// ❌ Bad
+function Parent() {
+  return <Child onClick={() => handleClick()} />;
+}
+```
+
+## Caching
+
+- Cache expensive computations
+- Use `stale-while-revalidate` pattern
+- Implement proper cache invalidation
+
+```typescript
+// ✅ Good
+const cache = new Map();
+
+function getData(key: string) {
+  if (cache.has(key)) {
+    return cache.get(key);
+  }
+  const data = expensiveOperation();
+  cache.set(key, data);
+  return data;
+}
+```
+
+## Anti-patterns
+
+- ❌ No `console.log` in production code
+- ❌ No synchronous file operations in request handlers
+- ❌ No unbounded loops or recursion
+- ❌ No large objects in memory without cleanup
+- ❌ No `JSON.parse` on large strings without streaming

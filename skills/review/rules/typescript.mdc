@@ -1,0 +1,93 @@
+---
+description: "TypeScript best practices and type safety rules"
+---
+
+# TypeScript Rules
+
+## Strict Mode
+
+- Always use `"strict": true` in `tsconfig.json`
+- Never use `@ts-ignore` or `@ts-expect-error` without explanation
+- Prefer `unknown` over `any` when type is truly unknown
+
+## Type Definitions
+
+- Use `interface` for object shapes that may be extended
+- Use `type` for unions, intersections, and mapped types
+- Export all public types from `src/types/`
+
+```typescript
+// ✅ Good
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+type UserRole = 'admin' | 'user' | 'guest';
+
+// ❌ Bad
+type User = {
+  id: string;
+  name: string;
+};
+```
+
+## Function Signatures
+
+- Always specify return types for exported functions
+- Use `void` for functions with no return value
+- Prefer named types over inline types
+
+```typescript
+// ✅ Good
+function getUser(id: string): User | null {
+  return users.find((u) => u.id === id) || null;
+}
+
+// ❌ Bad
+function getUser(id) {
+  return users.find((u) => u.id === id) || null;
+}
+```
+
+## Error Handling
+
+- Use typed errors, not generic `Error`
+- Always handle promise rejections
+- Use `try/catch` for async operations
+
+```typescript
+// ✅ Good
+class NotFoundError extends Error {
+  constructor(resource: string) {
+    super(`${resource} not found`);
+    this.name = 'NotFoundError';
+  }
+}
+
+// ❌ Bad
+throw new Error('Not found');
+```
+
+## Imports
+
+- Use `type` imports for type-only imports
+- Prefer named exports over default exports
+- Use absolute imports for project files
+
+```typescript
+// ✅ Good
+import type { User } from '../types/user.js';
+import { getUser } from '../lib/get-user.js';
+
+// ❌ Bad
+import { User } from '../types/user.js';
+```
+
+## Anti-patterns
+
+- ❌ No `any` type without justification
+- ❌ No `as` type assertions without type guards
+- ❌ No `@ts-ignore` without explanation
+- ❌ No implicit `any` from missing type annotations
