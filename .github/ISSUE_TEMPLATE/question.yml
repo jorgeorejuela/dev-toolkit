@@ -1,0 +1,29 @@
+---
+name: Question
+description: Ask a question about DevToolkit
+title: '[Question] '
+labels: question
+assignees: ''
+---
+
+## Question
+
+What would you like to know?
+
+## Context
+
+What are you trying to do?
+
+## What You've Tried
+
+Have you tried anything to solve this? What worked or didn't work?
+
+## Environment
+
+- **OS**: [e.g., Windows 11, Ubuntu, macOS]
+- **Node.js version**: [e.g., 22.x]
+- **DevToolkit version**: [e.g., 1.0.0]
+
+## Additional Context
+
+Any other relevant information.

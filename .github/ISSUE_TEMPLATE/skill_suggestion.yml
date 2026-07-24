@@ -1,0 +1,55 @@
+---
+name: Skill Suggestion
+description: Suggest a new skill or improvement to existing skills
+title: '[Skill] '
+labels: skill, enhancement
+assignees: ''
+---
+
+## Skill Type
+
+- [ ] New skill (e.g., `code`, `deploy`, `debug`)
+- [ ] Improvement to existing skill
+
+## Skill Name
+
+Suggested skill name (e.g., `dt-debug`).
+
+## Purpose
+
+What would this skill do?
+
+## Workflow
+
+Describe the ideal workflow:
+
+```bash
+# Example commands
+dt-debug <options>
+```
+
+## Skills Used
+
+Does this relate to existing skills?
+
+- [ ] Scaffold
+- [ ] Review
+- [ ] Test
+- [ ] Other: ...
+
+## Use Cases
+
+Real-world scenarios where this skill would help:
+
+1. ...
+2. ...
+
+## Implementation Ideas
+
+Any ideas on how to implement it?
+
+## Checklist
+
+- [ ] I have checked existing skills
+- [ ] This skill doesn't overlap with existing functionality
+- [ ] This adds value to the toolkit
